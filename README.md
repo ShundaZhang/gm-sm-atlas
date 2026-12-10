@@ -45,3 +45,7 @@ Reviewed **1 October 2026**. Sources distinguish normative standards, current/fo
   sources. It neither certifies libraries nor treats candidates as standards.
 - Run `python3 -B check_update.py` in addition to the existing site audit and
   browser-lab model tests.
+
+## Original discussion figures
+
+The 9 SVGs in `assets/discussion/` reproduce original ChatGPT discussion figures. Both language editions use the same artwork, with localized captions and alt text. Click a figure to open the full SVG. Other site-authored diagrams remain in place where there is no matching original.

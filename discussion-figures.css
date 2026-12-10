@@ -1,0 +1,11 @@
+/* Local source SVGs: preserve original artwork, never crop or restyle text. */
+.discussion-originals{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;margin:18px 0}
+.discussion-originals.discussion-original-paired{grid-template-columns:repeat(2,minmax(0,1fr))}
+.discussion-original-panel{min-width:0;display:grid;grid-template-rows:auto 1fr;border:1px solid #c6d4d6;border-radius:8px;background:#fff;padding:clamp(10px,2vw,19px)}
+.discussion-original-panel a{display:block;width:100%;max-width:640px;margin-inline:auto}
+.discussion-original-panel a:focus-visible{outline:3px solid #2563a4;outline-offset:4px}
+.discussion-original-panel img{display:block;width:100%;height:auto;max-height:550px;object-fit:contain}
+.discussion-original-caption{color:#223848;max-width:70ch;margin:8px auto 0;width:100%;overflow-wrap:anywhere}
+.discussion-original-caption p{margin:5px 0 0;line-height:1.6;font-size:14px}
+.discussion-originals>small{grid-column:1/-1;color:#526871;font-size:13px}
+@media(max-width:690px){.discussion-originals.discussion-original-paired{grid-template-columns:minmax(0,1fr)}.discussion-original-panel img{max-height:none}}

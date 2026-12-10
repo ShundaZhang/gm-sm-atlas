@@ -30,6 +30,23 @@ for lang in ('en','zh'):
     assert all(SOURCES[i][2] in pqc for i in ('ngcc-pk','ngcc-hash','lms-iana','tls-sm2-pq','gmsm-pqc'))
     assert pqc.count('class="viz-two"')>=2
     print(f'PASS {lang}: 22 pages, 27 in-page diagrams, scoped progress sources, homepage shortcut and chapter anchors')
+# Every original ships locally, as a full-size link and an image in both languages.
+assets = sorted(root.glob('assets/discussion/*.svg'))
+assert len(assets) == 9
+for svg in assets:
+    rel = svg.relative_to(root).as_posix()
+    ref = rel + '?v=' + sha256(svg.read_bytes()).hexdigest()[:12]
+    pages_with_original = [p for p in root.glob('*.html')
+                           if '<img src="' + ref + '"' in p.read_text()]
+    assert pages_with_original, rel
+    for p in pages_with_original:
+        twin = p.name.replace('.zh.html', '.html') if p.name.endswith('.zh.html') else p.stem+'.zh.html'
+        src = p.read_text()
+        assert f'<a href="{ref}" target="_blank"' in src
+        assert f'<img src="{ref}"' in (root/twin).read_text()
+        assert re.search(r'<link rel="stylesheet" href="discussion-figures.css\?v=[a-f0-9]{12}">',src)
+print(f'PASS: {len(assets)} source SVGs linked in both languages with hashed local URLs')
+
 c=Curve('Educational only',17,2,2,19,5,1)
 g2=add(c,c.G,c.G)
 g4=add(c,g2,g2)

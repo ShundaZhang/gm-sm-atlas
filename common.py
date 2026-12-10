@@ -2,6 +2,7 @@
 """Build a bilingual GM / SM cryptography learning atlas with Python standard library."""
 from pathlib import Path
 from html import escape
+from hashlib import sha256
 from diagrams import diagram
 from content import PAGES, NAV, SOURCES, chapter
 ROOT = Path(__file__).parent
@@ -41,6 +42,10 @@ def shell(lang, page, body):
     title = SITE if page == 'index' else f'{NAV[lang][PAGES.index(page)]} · {SITE}'
     desc = pick(lang, 'Understand SM2, SM3 and SM4 internals and compare NIST curves, SHA-2 / SHA-3 and AES with diagrams and runnable reference code.', '通过图解与参考实现，理解 SM2 / SM3 / SM4，详细比较 NIST 曲线、SHA-2 / SHA-3 与 AES。')
     scripts = '<script src="crypto.js" defer></script><script src="labs.js" defer></script>' if page == 'labs' else '<script src="tools.js" defer></script>' if page == 'tools' else ''
+    discussion_css = ''
+    if page in ('ecc-compare', 'aes-compare', 'hash-compare', 'pqc'):
+        css_hash = sha256((ROOT/'discussion-figures.css').read_bytes()).hexdigest()[:12]
+        discussion_css = f'<link rel="stylesheet" href="discussion-figures.css?v={css_hash}">'
     prevnext = ''
     if page != 'index':
         idx=PAGES.index(page)
@@ -49,5 +54,5 @@ def shell(lang, page, body):
         if idx < len(PAGES)-1: prevnext += f'<a href="{href(PAGES[idx+1],lang)}">{NAV[lang][idx+1]} →</a>'
         prevnext += '</nav>'
     return f'''<!doctype html>
-<html lang="{'zh-CN' if lang == 'zh' else 'en'}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#182638"><meta name="description" content="{desc}"><title>{escape(title)} · ShundaZhang</title><link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="diagrams.css"><script src="language.js"></script>{scripts}</head>
+<html lang="{'zh-CN' if lang == 'zh' else 'en'}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#182638"><meta name="description" content="{desc}"><title>{escape(title)} · ShundaZhang</title><link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="diagrams.css">{discussion_css}<script src="language.js"></script>{scripts}</head>
 <body><div class="topbar"><div class="wrap"><a href="https://shundazhang.github.io/">← {pick(lang,'Personal home','个人主页')}</a><nav class="languages" aria-label="{pick(lang,'Language selection','语言选择')}">{langs}</nav></div></div><a class="skip" href="#main">{pick(lang,'Skip to content','跳至正文')}</a><header><div class="wrap brand-row"><a class="brand" href="{href('index',lang)}"><span class="brand-mark">SM/</span><span>{pick(lang,'GM / SM CRYPTOGRAPHY','国密算法')}<small>LEARNING ATLAS</small></span></a><a class="repo-link" href="https://github.com/ShundaZhang/{REPO}">GitHub ↗</a></div><nav class="chapter-nav wrap" aria-label="{pick(lang,'Main navigation','主导航')}">{nav}</nav></header><main id="main">{body}{'<div class="reading wrap">'+prevnext+'</div>' if prevnext else ''}</main><footer><div class="wrap"><div><strong>{pick(lang,SITE,'国密算法知识地图')}</strong><p>{pick(lang,'Algorithms, representations and implementation choices','算法、编码与实现选择')}</p></div><p>{pick(lang,'Update · 10 Dec 2026 · EN / 中文','专题更新 · 2026 年 12 月 10 日 · EN / 中文') if page in ('pqc','standards','ecc-compare','aes-compare','hash-compare') else pick(lang,'Reviewed 1 Oct 2026 · EN / 中文','复核于 2026 年 10 月 1 日 · EN / 中文')}</p></div></footer></body></html>'''
