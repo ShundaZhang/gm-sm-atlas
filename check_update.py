@@ -68,3 +68,7 @@ before=hashes()
 subprocess.run(['python3','-B','build.py'],cwd=root,check=True)
 assert before==hashes()
 print('PASS toy ECC, first SM4 round inversion, feed-forward example, status arithmetic and deterministic rebuild')
+
+# Do not publish private discussion references or figure attribution banners.
+for page in Path(__file__).parent.glob("*.html"):
+    assert not any(term in page.read_text() for term in ("ChatGPT", "对话原图", "原对话", "保留对话")), page
