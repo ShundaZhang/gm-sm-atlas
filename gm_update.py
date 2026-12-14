@@ -4,6 +4,7 @@ from html import escape
 from diagram_core import node, arrow, frame, flow
 from catalog import SOURCES
 from discussion_figures import original_gallery
+from aigis_lesson import add_aigis
 
 QUANTUM='https://shundazhang.github.io/quantum-pqc-atlas/'
 LATTICE='https://shundazhang.github.io/lattice-crypto-atlas/'
@@ -99,6 +100,7 @@ def append_lessons(page, lang, add, p, code, table):
             +p(t('A Chinese research design, an ICCS candidate, a numbered industry or national standard, an IANA assignment, and an implementation certification are different kinds of evidence. Do not infer one from another, or infer that QKD standards publish a classical PQC algorithm.',
                  '国内研究方案、ICCS 候选、有编号的行业或国家标准、IANA 编号登记以及实现认证是不同证据，不能互相替代。量子密钥分发（QKD）标准也不是经典后量子密码（PQC）算法标准。')),
             ('ngcc-launch','ngcc-pk','ngcc-hash','ngcc-block','sca-standards'))
+        add_aigis(lang,add,p,code,table)
         add('lms-sm3','LMS-SM3 and HSS-SM3: a new instantiation, not a new construction','LMS-SM3 和 HSS-SM3：新实例化，不是新构造',
             'Research and draft work are publicly documented. In the sources reviewed, we did not verify a numbered, formally published Chinese LMS-SM3/HSS-SM3 standard.',
             '已有公开研究和草案工作。本次核查的公开资料中，未核实到已正式发布、带标准编号的 LMS-SM3/HSS-SM3 国标或行业标准。',

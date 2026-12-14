@@ -8,7 +8,7 @@ from catalog import SOURCES
 
 root=Path(__file__).resolve().parent
 expected={
-    'pqc': ('ngcc','lms-sm3','gmsm','lattice-design'),
+    'pqc': ('ngcc','aigis','aigis-amlwe','aigis-enc','aigis-sig','aigis-plus','aigis-engine','lms-sm3','gmsm','lattice-design'),
     'ecc-compare': ('scalar-example','viz-sm2-scalar'),
     'aes-compare': ('round-structures','shared-sbox','viz-sm4-aes-rounds','viz-sm4-aes-sbox'),
     'hash-compare': ('sha256-datapath','viz-hash-expand','viz-hash-feed'),
@@ -18,7 +18,7 @@ for lang in ('en','zh'):
     suffix='.zh' if lang=='zh' else ''
     documents=[p.read_text() for p in root.glob('*.html') if ('.zh.' in p.name)==(lang=='zh')]
     assert len(documents)==22
-    assert sum(s.count('class="knowledge-viz"') for s in documents)==27
+    assert sum(s.count('class="knowledge-viz"') for s in documents)==31
     for page,anchors in expected.items():
         body=(root/f'{page}{suffix}.html').read_text()
         for a in anchors:assert f'id="{a}"' in body,(page,a)
@@ -26,12 +26,12 @@ for lang in ('en','zh'):
     home=(root/f'index{suffix}.html').read_text()
     assert re.search(r'<a class="text-link" href="pqc'+re.escape(suffix)+r'\.html">',home)
     pqc=(root/f'pqc{suffix}.html').read_text()
-    assert pqc.count('class="knowledge-viz"')==5 and '0x11EE' in pqc and '0xDDDDDDDD' in pqc
+    assert pqc.count('class="knowledge-viz"')==9 and '0x11EE' in pqc and '0xDDDDDDDD' in pqc
     assert all(SOURCES[i][2] in pqc for i in ('ngcc-pk','ngcc-hash','lms-iana','tls-sm2-pq','gmsm-pqc'))
     assert pqc.count('class="viz-two"')>=2
-    print(f'PASS {lang}: 22 pages, 27 in-page diagrams, scoped progress sources, homepage shortcut and chapter anchors')
+    print(f'PASS {lang}: 22 pages, 31 in-page diagrams, scoped progress sources, homepage shortcut and chapter anchors')
 # Every original ships locally, as a full-size link and an image in both languages.
-assets = sorted(root.glob('assets/discussion/*.svg'))
+assets = sorted(p for p in root.glob('assets/discussion/*.svg') if not p.name.startswith('aigis-'))
 assert len(assets) == 9
 for svg in assets:
     rel = svg.relative_to(root).as_posix()

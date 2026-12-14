@@ -40,6 +40,7 @@ TOOLS=[
 ('gmssl','GmSSL · upstream implementation','https://github.com/guanzhi/GmSSL','tools','Inspect original SM2/3/4/9 and protocol code','检查原始 SM2/3/4/9 及协议源码','An upstream implementation is not automatically a certified product.','上游实现不自动等于认证产品。'),
 ('pqc','NIST · post-quantum cryptography','https://csrc.nist.gov/projects/post-quantum-cryptography','ecc','Understand why ECC and pairing schemes need migration','理解为何 ECC 与双线性对方案需要迁移','SM2 and SM9 are not post-quantum algorithms.','SM2 与 SM9 不是抗量子算法。')]
 from gm_pqc_sources import SOURCES_UPDATE
+from aigis_data import AIGIS_TOOLS
 GROUPS["pqc"]=("Post-quantum standards and evidence","抗量子标准与证据")
-TOOLS+=SOURCES_UPDATE
+TOOLS+=SOURCES_UPDATE+AIGIS_TOOLS
 SOURCES={row[0]:(row[1],row[1],row[2]) for row in TOOLS}

@@ -9,7 +9,7 @@ DESCRIPTIONS=[('SM1/2/3/4/7/9, ZUC and the limits of public specifications','SM1
 PAGES.insert(3,'pqc')
 NAV['en'].insert(3,'GM PQC progress')
 NAV['zh'].insert(3,'国密 PQC 进展')
-DESCRIPTIONS.insert(2,('NGCC first-round evidence, SM3-based signatures, gmsm and hybrid TLS','NGCC 首轮进展、SM3 签名实例化、gmsm 与混合 TLS'))
+DESCRIPTIONS.insert(2,('NGCC round one, Aigis and its Plus proposals, SM3 signatures and hybrid TLS','NGCC 首轮评估、Aigis 与 Plus 候选、SM3 签名及混合 TLS'))
 
 def chapter(page,lang):
     t=lambda en,zh:zh if lang=='zh' else en

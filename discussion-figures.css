@@ -9,3 +9,11 @@
 .discussion-original-caption p{margin:5px 0 0;line-height:1.6;font-size:14px}
 .discussion-originals>small{grid-column:1/-1;color:#526871;font-size:13px}
 @media(max-width:690px){.discussion-originals.discussion-original-paired{grid-template-columns:minmax(0,1fr)}.discussion-original-panel img{max-height:none}}
+
+/* Wide Aigis equations should reflow; comparison tables keep their own scroller. */
+:is(#aigis, [id^="aigis-"], #lattice-design) pre{max-width:100%;overflow-x:auto;white-space:pre-wrap;overflow-wrap:anywhere}
+:is(#aigis, [id^="aigis-"], #lattice-design) pre code{white-space:inherit;overflow-wrap:inherit}
+[id^="viz-aigis-"] .discussion-original-panel a{max-width:510px}
+:is(#aigis, [id^="aigis-"], #gmsm) .table-wrap{max-width:100%;overflow-x:auto}
+:is(#aigis-enc, #aigis-sig, #aigis-plus) .table-wrap table{min-width:700px}
+.chapter-nav.wrap{min-width:0;overflow-x:auto}

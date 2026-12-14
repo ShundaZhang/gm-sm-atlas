@@ -11,6 +11,9 @@ def original_gallery(lang, *assets):
     panels=[]
     for name,title,description in assets:
         ref=f'assets/discussion/{name}.svg'
+        localized=f'assets/discussion/{name}.en.svg'
+        if lang=='en' and (ROOT/localized).is_file():
+            ref=localized
         data=(ROOT/ref).read_bytes()
         _,_,w,h=ET.fromstring(data).attrib['viewBox'].split()
         href=f'{ref}?v={sha256(data).hexdigest()[:12]}'
